@@ -1,4 +1,4 @@
-Aquí serán subidos los avances de cada integrante del grupo con el fin de completar finalmente el proyecto final.
+Aquí serán subidos los avances de cada integrante del grupo con el fin de completar el proyecto final.
 
 Contribuidores:
 Flame6672
