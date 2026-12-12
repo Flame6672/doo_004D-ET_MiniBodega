@@ -65,7 +65,7 @@ public abstract class UnidadAlmacenaje {
         this.arrendatario_id = arrendatario_id;
     }
 
-    // Metro abstracto para calcular precio final
+    // Metodo abstracto para calcular precio final
     public abstract double calcularArriendoMensual();
     
 }
