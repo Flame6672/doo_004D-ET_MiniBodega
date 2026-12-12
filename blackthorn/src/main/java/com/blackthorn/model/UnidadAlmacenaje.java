@@ -41,7 +41,7 @@ public abstract class UnidadAlmacenaje {
         this.estado = estado;
     }
 
-    public double getPecioBase() {
+    public double getPrecioBase() {
         return precioBase;
     }
 
