@@ -56,5 +56,10 @@ public class BodegaGrande extends UnidadAlmacenaje{
     public void setAccesoVehicular(boolean accesoVehicular) {
         this.accesoVehicular = accesoVehicular;
     }
-    
+   
+    @Override
+    public double calcularArriendoMensual() {
+        double extraVehicular = accesoVehicular ? 20000 : 0;
+        return getPrecioBase() + (superficieM2 * 1500) + extraVehicular;
+    }
 }

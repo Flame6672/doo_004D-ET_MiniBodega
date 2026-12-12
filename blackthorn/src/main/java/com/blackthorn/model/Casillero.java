@@ -23,5 +23,17 @@ public class Casillero extends UnidadAlmacenaje{
         this.tipoSeguridad = tipoSeguridad;
     }
 
+    @Override
+    public double calcularArriendoMensual() {
+        double recargoSeguridad = 0;
+
+        if("Medio".equalsIgnoreCase(tipoSeguridad)) {
+            recargoSeguridad = 5000;
+        }else if("Alto".equalsIgnoreCase(tipoSeguridad)){
+            recargoSeguridad = 10000;
+        }
+        
+        return getPrecioBase() + recargoSeguridad;
+    }
     
 }
