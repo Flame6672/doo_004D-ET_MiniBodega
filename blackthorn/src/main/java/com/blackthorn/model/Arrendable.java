@@ -4,5 +4,6 @@ package com.blackthorn.model;
 public interface Arrendable {
     // Metodos obligatorios que deben implementar las unidades de almacenaje
     double calcularArriendoMensual();
-    boolean estaDisponible();
+    boolean cambiarEstado(String nuevoEstado);
+    boolean validarFormatoCodigo(String codigo);
 }

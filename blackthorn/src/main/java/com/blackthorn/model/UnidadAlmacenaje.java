@@ -1,10 +1,10 @@
 package com.blackthorn.model;
 
-public abstract class UnidadAlmacenaje {
+public abstract class UnidadAlmacenaje implements Arrendable{
     // atributos propios
     private String id;
     private String estado;
-    private double precioBase;
+    private double precioBaseMensual;
     private double metrosCuadrados;
     private int arrendatario_id;
 
@@ -12,7 +12,7 @@ public abstract class UnidadAlmacenaje {
     public UnidadAlmacenaje(String id, String estado, double precioBase, double metrosCuadrados, int arrendatario_id) {
         this.id = id;
         this.estado = estado;
-        this.precioBase = precioBase;
+        this.precioBaseMensual = precioBase;
         this.metrosCuadrados = metrosCuadrados;
         this.arrendatario_id = arrendatario_id;
     }
@@ -20,7 +20,7 @@ public abstract class UnidadAlmacenaje {
     // Constructor 2 Sin id
     public UnidadAlmacenaje(String estado, double precioBase, double metrosCuadrados, int arrendatario_id) {
         this.estado = estado;
-        this.precioBase = precioBase;
+        this.precioBaseMensual = precioBase;
         this.metrosCuadrados = metrosCuadrados;
         this.arrendatario_id = arrendatario_id;
     }
@@ -41,12 +41,12 @@ public abstract class UnidadAlmacenaje {
         this.estado = estado;
     }
 
-    public double getPrecioBase() {
-        return precioBase;
+    public double getPrecioBaseMensual() {
+        return precioBaseMensual;
     }
 
-    public void setPrecioBase(double precioBase) {
-        this.precioBase = precioBase;
+    public void setPrecioBaseMensual(double precioBase) {
+        this.precioBaseMensual = precioBase;
     }
 
     public double getMetrosCuadrados() {
@@ -64,6 +64,33 @@ public abstract class UnidadAlmacenaje {
     public void setArrendatario_id(int arrendatario_id) {
         this.arrendatario_id = arrendatario_id;
     }
+
+    @Override
+    public boolean validarFormatoCodigo(String codigo) {
+        return codigo != null && codigo.matches("BT-\\d{3}");
+    } 
+
+    // Flujo ordenado: Disponible -> Arrendado -> en Mantenimiento -> disponible
+    @Override
+    public boolean cambiarEstado(String nuevoEstado) {
+        if(nuevoEstado == null || this.estado == null) {
+            return false;
+        }
+        if("Disponible".equalsIgnoreCase(this.estado) && "Arrendado".equalsIgnoreCase(nuevoEstado)) {
+            this.estado = "Arrendado";
+            return true;
+        }
+        if("Arrendado".equalsIgnoreCase(this.estado) && "Disponible".equalsIgnoreCase(nuevoEstado)) {
+            this.estado = "En Mantenimiento";
+            return true;
+        }
+        if("En Mantenimiento".equalsIgnoreCase(this.estado) && "Disponible".equalsIgnoreCase(nuevoEstado)) {
+            this.estado = "Disponible";
+            return true;
+        }
+        return false;
+    }
+
 
     // Metodo abstracto para calcular precio final
     public abstract double calcularArriendoMensual();

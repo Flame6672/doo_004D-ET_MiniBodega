@@ -48,6 +48,6 @@ public class BodegaMediana extends UnidadAlmacenaje{
 
     @Override
     public double calcularArriendoMensual() {
-        return getPrecioBase() + (superficieM2 * 1000);
+        return getPrecioBaseMensual() + (superficieM2 * 1000);
     }
 }
