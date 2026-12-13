@@ -179,7 +179,7 @@ public class UnidadAlmacenajeDAO {
                     ps.setDouble(3, bg.getPrecioBase());
                     ps.setDouble(4, bg.getMetrosCuadrados());
                     if (bg.getArrendatario_id() > 0) {
-                        ps.setInt(5, bg.getArrendatario_id);
+                        ps.setInt(5, bg.getArrendatario_id());
                     } else {
                         ps.setNull(5, Types.NUMERIC);
                     }
