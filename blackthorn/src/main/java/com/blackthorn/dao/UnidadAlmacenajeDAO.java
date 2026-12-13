@@ -18,9 +18,9 @@ public class UnidadAlmacenajeDAO {
     public int contarArriendoPorCliente(int clienteId) {
         int total = 0;
 
-        String sqlCasillero = "SELECT COUNT(*) FROM CASILLERO arrendatario_id = ? AND estado = 'Arrendado'";
-        String sqlMediana = "SELECT COUNT(*) FROM BODEGA_MEDIANA arrendatario_id = ? AND estado = 'Arrendado'";
-        String sqlGrande = "SELECT COUNT(*) FROM BODEGA_GRANDE arrendatario_id = ? AND estado = 'Arrendado";
+        String sqlCasillero = "SELECT COUNT(*) FROM CASILLERO WHERE arrendatario_id = ? AND estado = 'Arrendado'";
+        String sqlMediana = "SELECT COUNT(*) FROM BODEGA_MEDIANA WHERE arrendatario_id = ? AND estado = 'Arrendado'";
+        String sqlGrande = "SELECT COUNT(*) FROM BODEGA_GRANDE WHERE arrendatario_id = ? AND estado = 'Arrendado'";
 
         try (Connection conn = ConexionDB.obtenerConexion()) {
             try (PreparedStatement ps = conn.prepareStatement(sqlCasillero)) {
@@ -73,7 +73,7 @@ public class UnidadAlmacenajeDAO {
                     return ps.executeUpdate() > 0;
                 }
             } else if (unidad instanceof BodegaMediana bm) {
-                String sql = "INSERT INTO BODEGA_MEDIANA (id, estado, precio_base_mensual, metros_cuadrados, arrendatario_id, altura_metros, capacidad_maxima_kg VALUES (?, ?, ?, ?, ?, ?, ?)";
+                String sql = "INSERT INTO BODEGA_MEDIANA (id, estado, precio_base_mensual, metros_cuadrados, arrendatario_id, altura_metros, capacidad_maxima_kg) VALUES (?, ?, ?, ?, ?, ?, ?)";
                 try (PreparedStatement ps = conn.prepareStatement(sql)) {
                     ps.setString(1, bm.getId());
                     ps.setString(2, bm.getEstado());
@@ -149,7 +149,7 @@ public class UnidadAlmacenajeDAO {
                 }
             }
 
-            String sqlGrande = "SELECT id, estado, precio_base_mensual, metros_cuadrados, arrendatarios_id, altura_metros, capacidad_maxima_kg, acceso_vehicular FROM BODEGA_GRANDE ORDER BY id ASC";
+            String sqlGrande = "SELECT id, estado, precio_base_mensual, metros_cuadrados, arrendatario_id, altura_metros, capacidad_maxima_kg, acceso_vehicular FROM BODEGA_GRANDE ORDER BY id ASC";
             try (PreparedStatement ps = conn.prepareStatement(sqlGrande); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     double metros = rs.getDouble("metros_cuadrados");
@@ -206,7 +206,7 @@ public class UnidadAlmacenajeDAO {
                     return ps.executeUpdate() > 0;
                 }
             } else if (unidad instanceof BodegaGrande bg) {
-                String sql = "UPDATE BODEGA_GRANDE SET estado = ?, precio_base_mensual = ?, metros_cuadrados = ?, arrendatario_id = ?, altura_metros = ?, capacidad_maxima_kg = ? WHERE id = ?";
+                String sql = "UPDATE BODEGA_GRANDE SET estado = ?, precio_base_mensual = ?, metros_cuadrados = ?, arrendatario_id = ?, altura_metros = ?, capacidad_maxima_kg = ?, acceso_vehicular = ? WHERE id = ?";
                 try (PreparedStatement ps = conn.prepareStatement(sql)) {
                     ps.setString(1, bg.getEstado());
                     ps.setDouble(2, bg.getPrecioBase());
@@ -234,7 +234,7 @@ public class UnidadAlmacenajeDAO {
         String tabla = switch (tipo) {
             case "Casillero" -> "CASILLERO";
             case "BodegaMediana" -> "BODEGA_MEDIANA";
-            case "BODEGAGRANDE" -> "BODEGA_GRANDE";
+            case "BodegaGrande" -> "BODEGA_GRANDE";
             default -> null;
         };
         if (tabla == null) {
