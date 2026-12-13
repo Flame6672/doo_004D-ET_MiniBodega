@@ -195,5 +195,25 @@ public class UnidadAlmacenajeDAO {
             return false;
         }
     }
+
+    public boolean eliminar(String id, String tipo) {
+        String tabla = switch (tipo) {
+            case "Casillero" -> "CASILLERO";
+            case "BodegaMediana" -> "BODEGA_MEDIANA";
+            case "BODEGAGRANDE" -> "BODEGA_GRANDE";
+            default -> null;
+        };
+        if (tabla == null) {
+            return false;
+        }
+        String sql = "DELETE FROM envio WHERE id = ?";
+        try (Connection conn = ConexionDB.obtenerConexion(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error" + e.getMessage());
+            return false;
+        }
+    }
     
 }
