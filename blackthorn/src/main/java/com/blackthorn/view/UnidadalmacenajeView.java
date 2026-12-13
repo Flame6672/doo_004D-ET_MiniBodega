@@ -3,8 +3,10 @@ package com.blackthorn.view;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -35,6 +37,22 @@ public class UnidadalmacenajeView {
         Button btn_limpiar = new Button("Limpiar");
 
         TableView<String> tview_datos = new TableView<>();
+        
+        // Pendiente la indicación de que hacen los botones aquí
+
+        TableColumn <String, String> col_id = new TableColumn<>("ID");
+        col_id.setCellValueFactory(new PropertyValueFactory<>("id"));
+
+        TableColumn <String, String> col_estado = new TableColumn<>("Estado");
+        col_estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+
+        TableColumn <String, Integer> col_precio = new TableColumn<>("Precio Mensual");
+        col_precio.setCellValueFactory(new PropertyValueFactory<>("precioBase"));
+
+        TableColumn <String, Integer> col_metros = new TableColumn<>("Metros cuadrados");
+        col_metros.setCellValueFactory(new PropertyValueFactory<>("metrosCuadrados"));
+
+        tview_datos.getColumns().addAll(col_id, col_estado, col_precio, col_metros);
 
         VBox vbox_formulario = new VBox(10, cb_categoria_almacen, cb_estado_almacen, txf_precio_maximo);
 
