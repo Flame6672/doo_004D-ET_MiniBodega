@@ -41,7 +41,7 @@ public abstract class UnidadAlmacenaje {
         this.estado = estado;
     }
 
-    public double getPecioBase() {
+    public double getPrecioBase() {
         return precioBase;
     }
 
@@ -64,6 +64,5 @@ public abstract class UnidadAlmacenaje {
     public void setArrendatario_id(int arrendatario_id) {
         this.arrendatario_id = arrendatario_id;
     }
-    // construccion para hacer el polimorfismo
-    //public abstract double calcularCostoFinal();
+    
 }
