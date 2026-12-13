@@ -167,7 +167,7 @@ public class UnidadAlmacenajeDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Error al lider unidades: " + e.getMessage());
+            System.out.println("Error al leer unidades: " + e.getMessage());
         }
         return lista;
     }
