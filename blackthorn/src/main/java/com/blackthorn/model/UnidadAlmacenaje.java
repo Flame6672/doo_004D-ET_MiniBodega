@@ -64,5 +64,8 @@ public abstract class UnidadAlmacenaje {
     public void setArrendatario_id(int arrendatario_id) {
         this.arrendatario_id = arrendatario_id;
     }
+
+    // Metodo abstracto para calcular precio final
+    public abstract double calcularArriendoMensual();
     
 }

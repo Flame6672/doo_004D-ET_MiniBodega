@@ -45,4 +45,9 @@ public class BodegaMediana extends UnidadAlmacenaje{
     public void setCapacidadMaxima(double capacidadMaximaKg) {
         this.capacidadMaximaKg = capacidadMaximaKg;
     }
+
+    @Override
+    public double calcularArriendoMensual() {
+        return getPrecioBase() + (superficieM2 * 1000);
+    }
 }
