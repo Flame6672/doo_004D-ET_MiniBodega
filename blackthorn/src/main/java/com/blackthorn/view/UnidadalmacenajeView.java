@@ -18,7 +18,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -119,8 +118,38 @@ public class UnidadAlmacenajeView {
         Button btn_limpiar = new Button("Limpiar");
 
         TableView<UnidadAlmacenaje> tview_datos = new TableView<>(unidades);
+
+        tview_datos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionada) -> {
+            if (seleccionada == null) {
+                return;
+            }
+
+            txf_id.setText(seleccionada.getId());
+            cb_estado_almacen.setValue(seleccionada.getEstado());
+            txf_precio_base.setText(String.valueOf(seleccionada.getPrecioBase()));
+            txf_altura_metros.setText(String.valueOf(seleccionada.getMetrosCuadrados()));
+            txf_arrendatario.setText(String.valueOf(seleccionada.getArrendatario_id()));
+
+            if (seleccionada instanceof Casillero) {
+                Casillero c = (Casillero) seleccionada;
+                cb_categoria_almacen.setValue("Casillero");
+                cbSeguridad.setValue(c.getTipoSeguridad());
+            } else if (seleccionada instanceof BodegaMediana) {
+                BodegaMediana bm = (BodegaMediana) seleccionada;
+                cb_categoria_almacen.setValue("Bodega mediana");
+                txf_superficie_M2.setText(String.valueOf(bm.getSuperficieM2()));
+                txf_altura_metros.setText(String.valueOf(bm.getAlturaMetros()));
+                txf_capacidad_kg.setText(String.valueOf(bm.getCapacidadMaximaKg()));
+            } else if (seleccionada instanceof BodegaGrande) {
+                BodegaGrande bg = (BodegaGrande) seleccionada;
+                cb_categoria_almacen.setValue("Bodega Grande");
+                txf_superficie_M2.setText(String.valueOf(bg.getSuperficieM2()));
+                txf_altura_metros.setText(String.valueOf(bg.getAlturaMetros()));
+                txf_capacidad_kg.setText(String.valueOf(bg.getCapacidadMaximaKg()));
+                chk_acceso_vehiculo.setSelected(bg.getAccesoVehicular());
+            }
+        });
         
-        // Pendiente la indicación de que hacen los botones aquí
 
         TableColumn <UnidadAlmacenaje, String> col_id = new TableColumn<>("ID");
         col_id.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getId()));
@@ -197,6 +226,82 @@ public class UnidadAlmacenajeView {
                 mostrarAlerta(Alert.AlertType.ERROR, "Datos numericos inválidos", "Revisa que precio, metros, arrendatario y medidas sean numeros validos");
             }
         });
+
+        btn_actualizar.setOnAction(e -> {
+            UnidadAlmacenaje seleccionada = tview_datos.getSelectionModel().getSelectedItem();
+            if (seleccionada == null) {
+                mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona una fila de la tabla para actualizar.");
+                return;
+            }
+
+            try {
+                String id = txf_id.getText().trim();
+                if (!seleccionada.validarFormatoCodigo(id)) {
+                    mostrarAlerta(Alert.AlertType.WARNING, "Formato inválido", "El ID debe seguir el formato BT-XXX (ej: BT-000).");
+                    return;
+                }
+
+                String estado = cb_estado_almacen.getValue();
+                double precioBase = Double.parseDouble(txf_precio_base.getText().trim());
+                double metros = Double.parseDouble(txf_metros_cuadrados.getText().trim());
+                int arrendatarioId = Integer.parseInt(txf_arrendatario.getText().trim());
+                String tipo = cb_categoria_almacen.getValue();
+
+                int indice = unidades.indexOf(seleccionada);
+
+                if ("Casillero".equals(tipo) && seleccionada instanceof Casillero) {
+                    Casillero c = (Casillero) seleccionada;
+                    c.setId(id);
+                    c.setEstado(estado);
+                    c.setPrecioBase(precioBase);
+                    c.setMetrosCuadrados(metros);
+                    c.setArrendatario_id(arrendatarioId);
+                    c.setTipoSeguridad(cbSeguridad.getValue());
+                } else if ("Bodega Mediana".equals(tipo) && seleccionada instanceof BodegaMediana) {
+                    BodegaMediana bm = (BodegaMediana) seleccionada;
+                    bm.setId(id);
+                    bm.setEstado(estado);
+                    bm.setPrecioBase(precioBase);
+                    bm.setMetrosCuadrados(metros);
+                    bm.setArrendatario_id(arrendatarioId);
+                    bm.setSuperficieM2(Double.parseDouble(txf_superficie_M2.getText().trim()));
+                    bm.setAlturaMetros(Double.parseDouble(txf_altura_metros.getText().trim()));
+                    bm.setCapacidadMaxima(Double.parseDouble(txf_capacidad_kg.getText().trim()));
+                } else if ("Bodega grande".equals(tipo) && seleccionada instanceof BodegaGrande) {
+                    BodegaGrande bg = (BodegaGrande) seleccionada;
+                    bg.setId(id);
+                    bg.setEstado(estado);
+                    bg.setPrecioBase(precioBase);
+                    bg.setMetrosCuadrados(metros);
+                    bg.setArrendatario_id(arrendatarioId);
+                    bg.setSuperficieM2(Double.parseDouble(txf_superficie_M2.getText().trim()));
+                    bg.setAlturaMetros(Double.parseDouble(txf_altura_metros.getText().trim()));
+                    bg.setCapacidadMaximaKg(Double.parseDouble(txf_capacidad_kg.getText().trim()));
+                    bg.setAccesoVehicular(chk_acceso_vehiculo.isSelected());
+                } else {
+            UnidadAlmacenaje reemplazo;
+            if ("Casillero".equals(tipo)) {
+                reemplazo = new Casillero(id, estado, precioBase, metros, arrendatarioId, cbSeguridad.getValue());
+            } else if ("Bodega mediana".equals(tipo)) {
+                double sup = Double.parseDouble(txf_superficie_M2.getText().trim());
+                double alt = Double.parseDouble(txf_altura_metros.getText().trim());
+                double cap = Double.parseDouble(txf_capacidad_kg.getText().trim());
+                reemplazo = new BodegaMediana(id, estado, precioBase, metros, arrendatarioId, sup, alt, cap);
+            } else {
+                double sup = Double.parseDouble(txf_superficie_M2.getText().trim());
+                double alt = Double.parseDouble(txf_altura_metros.getText().trim());
+                double cap = Double.parseDouble(txf_capacidad_kg.getText().trim());
+                boolean vehiculo = chk_acceso_vehiculo.isSelected();
+                reemplazo = new BodegaGrande(id, estado, precioBase, metros, arrendatarioId, sup, alt, cap, vehiculo);
+            }
+            unidades.set(indice, reemplazo);
+        }
+
+        tview_datos.refresh();
+        }catch (NumberFormatException ex) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Datos numericos invalidos", "Revisa que precio, metros, arrendatario y medidas sean numeros validos");
+        }
+    });
 
         btn_eliminar.setOnAction(e -> {
             UnidadAlmacenaje seleccionada = tview_datos.getSelectionModel().getSelectedItem();
