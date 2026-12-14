@@ -1,6 +1,6 @@
 package com.blackthorn;
 
-import com.blackthorn.view.UnidadalmacenajeView;
+import com.blackthorn.view.UnidadAlmacenajeView;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 public class App extends Application{
     @Override
     public void start(Stage stage) throws Exception {
-        UnidadalmacenajeView unidadalmacenajeview = new UnidadalmacenajeView();
+        UnidadAlmacenajeView unidadalmacenajeview = new UnidadAlmacenajeView();
 
         Scene unidadalmacenaje_scene = unidadalmacenajeview.productoScene();
         stage.setScene(unidadalmacenaje_scene);
