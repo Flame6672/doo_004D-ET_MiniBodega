@@ -36,7 +36,7 @@ public class Casillero extends UnidadAlmacenaje{
 
     @Override
     public double calcularArriendoMensual() {
-        return getPrecioBaseMensual() + obtenerRecargoSeguridad();
+        return getPrecioBase() + obtenerRecargoSeguridad();
     }
     
 }

@@ -41,11 +41,11 @@ public abstract class UnidadAlmacenaje implements Arrendable{
         this.estado = estado;
     }
 
-    public double getPrecioBaseMensual() {
+    public double getPrecioBase() {
         return precioBaseMensual;
     }
 
-    public void setPrecioBaseMensual(double precioBase) {
+    public void setPrecioBase(double precioBase) {
         this.precioBaseMensual = precioBase;
     }
 

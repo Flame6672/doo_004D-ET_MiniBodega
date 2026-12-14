@@ -1,3 +1,8 @@
 {
+<<<<<<< HEAD
+=======
+    "editor.inlineSuggest.edits.showCollapsed": false,
+    "editor.inlineSuggest.enabled": false,
+>>>>>>> 1e527326b2e291f0c7e0c70edad9f560dd4af586
     "java.configuration.updateBuildConfiguration": "interactive"
 }
