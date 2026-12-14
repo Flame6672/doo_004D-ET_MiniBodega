@@ -22,7 +22,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-public class UnidadalmacenajeView {
+public class UnidadAlmacenajeView {
     
     private final ObservableList<UnidadAlmacenaje> unidades = FXCollections.observableArrayList();
 
@@ -126,16 +126,16 @@ public class UnidadalmacenajeView {
         col_id.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getId()));
 
         TableColumn <UnidadAlmacenaje, String> col_estado = new TableColumn<>("Estado");
-        col_estado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado));
+        col_estado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
 
         TableColumn <UnidadAlmacenaje, Number> col_precio_base = new TableColumn<>("Precio Mensual");
-        col_precio_base.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPrecioBaseMensual));
+        col_precio_base.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getPrecioBaseMensual()));
 
         TableColumn <UnidadAlmacenaje, Number> col_metros = new TableColumn<>("Metros cuadrados");
-        col_metros.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getMetrosCuadrados()));
+        col_metros.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getMetrosCuadrados()));
 
         TableColumn <UnidadAlmacenaje, Number> col_arriendo = new TableColumn<>("Arriendo Mensual");
-        col_arriendo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().calcularArriendoMensual()));
+        col_arriendo.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().calcularArriendoMensual()));
 
         tview_datos.getColumns().addAll(col_id, col_estado, col_precio_base, col_metros, col_arriendo);
 
@@ -174,7 +174,7 @@ public class UnidadalmacenajeView {
 
                 if ("Casillero".equals(tipo)) {
                     nuevaUnidad = new Casillero(id, estado, precioBase, metros, arrendatarioId, cbSeguridad.getValue());
-                } else if("Bodega mediana". equals(tipo)) {
+                } else if("Bodega mediana".equals(tipo)) {
                     double sup = Double.parseDouble(txf_superficie_M2.getText().trim());
                     double alt = Double.parseDouble(txf_altura_metros.getText().trim());
                     double cap = Double.parseDouble(txf_capacidad_kg.getText().trim());
@@ -195,6 +195,13 @@ public class UnidadalmacenajeView {
                 unidades.add(nuevaUnidad);
             } catch (NumberFormatException ex) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Datos numericos inválidos", "Revisa que precio, metros, arrendatario y medidas sean numeros validos");
+            }
+        });
+
+        btn_eliminar.setOnAction(e -> {
+            UnidadAlmacenaje seleccionada = tview_datos.getSelectionModel().getSelectionItem();
+            if (seleccionada != null) {
+                unidades.remove(seleccionada);
             }
         });
 
