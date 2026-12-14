@@ -140,7 +140,7 @@ public class UnidadAlmacenajeView {
         tview_datos.getColumns().addAll(col_id, col_estado, col_precio_base, col_metros, col_arriendo);
 
         tview_datos.setRowFactory(tv -> new TableRow<UnidadAlmacenaje>() {
-            
+            @Override
             protected void updateItem(UnidadAlmacenaje item, boolean empty) {
                 super.updateItem(item, empty);
                 if (item == null || empty || item.getEstado() == null) {
@@ -199,7 +199,7 @@ public class UnidadAlmacenajeView {
         });
 
         btn_eliminar.setOnAction(e -> {
-            UnidadAlmacenaje seleccionada = tview_datos.getSelectionModel().getSelectionItem();
+            UnidadAlmacenaje seleccionada = tview_datos.getSelectionModel().getSelectedItem();
             if (seleccionada != null) {
                 unidades.remove(seleccionada);
             }
