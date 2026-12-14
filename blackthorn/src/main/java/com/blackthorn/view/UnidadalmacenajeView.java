@@ -1,5 +1,6 @@
 package com.blackthorn.view;
 
+import com.blackthorn.dao.UnidadAlmacenajeDAOOracle;
 import com.blackthorn.model.BodegaGrande;
 import com.blackthorn.model.BodegaMediana;
 import com.blackthorn.model.Casillero;
@@ -113,7 +114,7 @@ public class UnidadAlmacenajeView {
         });
 
         Button btn_guardar = new Button("Guardar");
-        Button btn_actualizar = new Button("Actualizar");
+        Button btn_actualizar = new Button("Modificar");
         Button btn_eliminar = new Button("Eliminar");
         Button btn_limpiar = new Button("Limpiar");
 
@@ -334,6 +335,9 @@ public class UnidadAlmacenajeView {
         HBox hbox_todos_los_elementos = new HBox(15, vbox_formulario_y_botones, vbox_tableview);
 
         Scene home_scene = new Scene(hbox_todos_los_elementos, 720, 480);
+
+        UnidadAlmacenajeDAOOracle daoOracle = new UnidadAlmacenajeDAOOracle();
+        unidades.setAll(daoOracle.obtenerTodos());
 
         return home_scene;
     }
