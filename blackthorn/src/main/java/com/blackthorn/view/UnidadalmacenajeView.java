@@ -1,7 +1,15 @@
 package com.blackthorn.view;
 
+import com.blackthorn.model.BodegaGrande;
+import com.blackthorn.model.BodegaMediana;
+import com.blackthorn.model.Casillero;
+import com.blackthorn.model.UnidadAlmacenaje;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -15,6 +23,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class UnidadalmacenajeView {
+    
+    private final ObservableList<UnidadAlmacenaje> unidades = FXCollections.observableArrayList();
+
     public Scene productoScene(){
         Label lbl_categoria_almacen = new Label("Tipo de almacén: ");
         ComboBox<String> cb_categoria_almacen = new ComboBox<>();
@@ -36,7 +47,7 @@ public class UnidadalmacenajeView {
 
         Label lbl_id = new Label("ID");
         TextField txf_id = new TextField();
-        txf_id.setPromptText("Ej: BT-000)");
+        txf_id.setPromptText("Ej: BT-000");
 
         Label lbl_precio_base = new Label("Precio base mensual");
         TextField txf_precio_base = new TextField();
@@ -129,6 +140,7 @@ public class UnidadalmacenajeView {
         tview_datos.getColumns().addAll(col_id, col_estado, col_precio_base, col_metros, col_arriendo);
 
         tview_datos.setRowFactory(tv -> new TableRow<UnidadAlmacenaje>() {
+            
             protected void updateItem(UnidadAlmacenaje item, boolean empty) {
                 super.updateItem(item, empty);
                 if (item == null || empty || item.getEstado() == null) {
@@ -149,9 +161,57 @@ public class UnidadalmacenajeView {
             }
         });
 
-        
+        btn_guardar.setOnAction(e -> {
+            try {
+                String id = txf_id.getText().trim();
+                String estado = cb_estado_almacen.getValue();
+                double precioBase = Double.parseDouble(txf_precio_base.getText().trim());
+                double metros = Double.parseDouble(txf_metros_cuadrados.getText().trim());
+                int arrendatarioId = Integer.parseInt(txf_arrendatario.getText().trim());
 
-        VBox vbox_formulario = new VBox(10, lbl_categoria_almacen, cb_categoria_almacen, lbl_disponibilidad, cb_estado_almacen, lbl_id, txf_id, lbl_precio_base, txf_precio_base, lbl_metros, txf_metros_cuadrados, chk_acceso_vehiculo);
+                UnidadAlmacenaje nuevaUnidad;
+                String tipo = cb_categoria_almacen.getValue();
+
+                if ("Casillero".equals(tipo)) {
+                    nuevaUnidad = new Casillero(id, estado, precioBase, metros, arrendatarioId, cbSeguridad.getValue());
+                } else if("Bodega mediana". equals(tipo)) {
+                    double sup = Double.parseDouble(txf_superficie_M2.getText().trim());
+                    double alt = Double.parseDouble(txf_altura_metros.getText().trim());
+                    double cap = Double.parseDouble(txf_capacidad_kg.getText().trim());
+                    nuevaUnidad = new BodegaMediana(id, estado, precioBase, metros, arrendatarioId, sup, alt, cap);
+                } else {
+                    double sup = Double.parseDouble(txf_superficie_M2.getText().trim());
+                    double alt = Double.parseDouble(txf_altura_metros.getText().trim());
+                    double cap = Double.parseDouble(txf_capacidad_kg.getText().trim());
+                    boolean vehiculo = chk_acceso_vehiculo.isSelected();
+                    nuevaUnidad = new BodegaGrande(id, estado, precioBase, metros, arrendatarioId, sup, alt, cap, vehiculo);
+                }
+
+                if (!nuevaUnidad.validarFormatoCodigo(id)) {
+                    mostrarAlerta(Alert.AlertType.WARNING, "Formato inválido", "El ID debe seguir el formato BT-XXX (ej: BT-001).");
+                    return;
+                }
+
+                unidades.add(nuevaUnidad);
+            } catch (NumberFormatException ex) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Datos numericos inválidos", "Revisa que precio, metros, arrendatario y medidas sean numeros validos");
+            }
+        });
+
+        btn_limpiar.setOnAction(e -> {
+            txf_id.clear();
+            txf_precio_base.clear();
+            txf_metros_cuadrados.clear();
+            txf_arrendatario.clear();
+            txf_superficie_M2.clear();
+            txf_altura_metros.clear();
+            txf_capacidad_kg.clear();
+            chk_acceso_vehiculo.setSelected(false);
+            cbSeguridad.setValue("Básico");
+            cb_estado_almacen.setValue("Disponible");
+        });
+
+        VBox vbox_formulario = new VBox(lbl_categoria_almacen, cb_categoria_almacen, lbl_disponibilidad, cb_estado_almacen, lbl_id, txf_id, lbl_precio_base, txf_precio_base, lbl_metros, txf_metros_cuadrados, lbl_arrendatario, txf_arrendatario, lbl_seguridad, cbSeguridad, lbl_bodega, txf_superficie_M2, txf_altura_metros, txf_capacidad_kg, chk_acceso_vehiculo);
 
         HBox hbox_botones = new HBox(10, btn_guardar, btn_actualizar, btn_eliminar, btn_limpiar);
 
@@ -159,10 +219,18 @@ public class UnidadalmacenajeView {
 
         VBox vbox_formulario_y_botones = new VBox(20, vbox_formulario, hbox_botones);
 
-        HBox hbox_todos_los_elementos = new HBox(vbox_formulario_y_botones, vbox_tableview);
+        HBox hbox_todos_los_elementos = new HBox(15, vbox_formulario_y_botones, vbox_tableview);
 
         Scene home_scene = new Scene(hbox_todos_los_elementos, 720, 480);
 
         return home_scene;
+    }
+
+    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
     }
 }
