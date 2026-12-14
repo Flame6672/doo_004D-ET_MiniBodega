@@ -129,7 +129,7 @@ public class UnidadAlmacenajeView {
         col_estado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
 
         TableColumn <UnidadAlmacenaje, Number> col_precio_base = new TableColumn<>("Precio Mensual");
-        col_precio_base.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getPrecioBaseMensual()));
+        col_precio_base.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getPrecioBase()));
 
         TableColumn <UnidadAlmacenaje, Number> col_metros = new TableColumn<>("Metros cuadrados");
         col_metros.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getMetrosCuadrados()));

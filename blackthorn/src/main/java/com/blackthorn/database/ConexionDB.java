@@ -7,9 +7,9 @@ import java.sql.SQLException;
 public class ConexionDB {
     
     // Conexion para casa docker
-    private static final String URL = "jdbc:oracle:thin:@localhost:1521:ORCL";
+    private static final String URL = "jdbc:oracle:thin:@//localhost:1521/FREEPDB1";
 
-    private static final String USER = "usuario_desaroollador";
+    private static final String USER = "usuario_desarrollador";
     private static final String PASS = "123456";
 
     public static Connection obtenerConexion() throws SQLException {
